@@ -20,6 +20,8 @@
         "@nuxt/ui": "^4.13.1",
         "@nuxtjs/mcp-toolkit": "^0.24.6",
         "@nuxtjs/mdc": "^0.23.4",
+        "@nuxtjs/robots": "^7.1.0",
+        "@nuxtjs/sitemap": "^9.3.0",
         "@types/node": "^26.6.11",
         "@unhead/vue": "^3.5.5",
         "@vueuse/core": "^15.1.0",

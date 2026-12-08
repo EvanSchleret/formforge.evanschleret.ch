@@ -5,6 +5,8 @@ export default defineNuxtConfig({
         '@nuxt/image',
         '@nuxt/ui',
         '@evanschleret/formforgeclient',
+        '@nuxtjs/robots',
+        '@nuxtjs/sitemap',
         '@nuxt/content',
         'nuxt-og-image',
         'nuxt-llms',
@@ -16,6 +18,10 @@ export default defineNuxtConfig({
     },
 
     css: ['~/assets/css/main.css'],
+
+    site: {
+        url: 'https://formforge.evanschleret.ch'
+    },
 
     content: {
         build: {
@@ -39,6 +45,12 @@ export default defineNuxtConfig({
         },
         experimental: {
             sqliteConnector: 'bun'
+        }
+    },
+
+    mdc: {
+        highlight: {
+            noApiRoute: false
         }
     },
 
