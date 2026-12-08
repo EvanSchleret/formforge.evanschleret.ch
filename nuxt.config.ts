@@ -90,7 +90,10 @@ export default defineNuxtConfig({
     compatibilityDate: '2024-07-11',
 
     nitro: {
-        preset: 'bun'
+        preset: 'bun',
+        externals: {
+            inline: ['minimark']
+        }
     },
 
     vite: {
