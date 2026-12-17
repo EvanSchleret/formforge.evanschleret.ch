@@ -11,7 +11,7 @@
         "typecheck": "nuxt typecheck"
     },
     "dependencies": {
-        "@evanschleret/formforgeclient": "^2.5.0",
+        "@evanschleret/formforgeclient": "^2.6.1",
         "@iconify-json/lucide": "^1.2.165",
         "@iconify-json/simple-icons": "^1.2.106",
         "@iconify-json/vscode-icons": "^1.2.105",

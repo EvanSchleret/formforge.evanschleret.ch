@@ -5,7 +5,7 @@
     "": {
       "name": "nuxt-ui-template-docs",
       "dependencies": {
-        "@evanschleret/formforgeclient": "^2.5.0",
+        "@evanschleret/formforgeclient": "^2.6.1",
         "@iconify-json/lucide": "^1.2.165",
         "@iconify-json/simple-icons": "^1.2.106",
         "@iconify-json/vscode-icons": "^1.2.105",
@@ -209,7 +209,7 @@
 
     "@eslint/plugin-kit": ["@eslint/plugin-kit@0.7.3", "", { "dependencies": { "@eslint/core": "^1.2.1", "levn": "^0.4.1" } }, "sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q=="],
 
-    "@evanschleret/formforgeclient": ["@evanschleret/formforgeclient@2.5.0", "", { "dependencies": { "@internationalized/date": "^3.12.4", "tailwindcss": "^4.3.3", "vuedraggable": "^4.1.0", "zod": "^4.6.7" }, "peerDependencies": { "@nuxt/ui": "^4.9.0", "nuxt": "^4.5.1" } }, "sha512-USjx3c+iFEjBQL1mPx4YwWDrWe3DwwFbwDTnOKIPB53dDCPIhV5IajduL6OINk82ZUnkm8YnO0kWdZW4OhamMw=="],
+    "@evanschleret/formforgeclient": ["@evanschleret/formforgeclient@2.6.1", "", { "dependencies": { "@internationalized/date": "^3.12.4", "tailwindcss": "^4.3.3", "vuedraggable": "^4.1.0", "zod": "^4.6.7" }, "peerDependencies": { "@nuxt/ui": "^4.9.0", "nuxt": "^4.5.1" } }, "sha512-dMSJWF8tpxRh18ygQ7bAG5Cezpj0SsP32q/bqX58uYjPYUny6kfhKZBXADGjBx7HAdY3bnGDa5IjCapUPKLaYg=="],
 
     "@fingerprintjs/botd": ["@fingerprintjs/botd@2.0.0", "", {}, "sha512-yhuz23NKEcBDTHmGz/ULrXlGnbHenO+xZmVwuBkuqHUkqvaZ5TAA0kAgcRy4Wyo5dIBdkIf57UXX8/c9UlMLJg=="],
 
