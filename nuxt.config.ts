@@ -1,3 +1,5 @@
+import { ecosystemPackages } from './app/utils/ecosystem'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
     modules: [
@@ -64,13 +66,7 @@ export default defineNuxtConfig({
                     'EvanSchleret/FormForge',
                     'EvanSchleret/FormForgeClient'
                 ],
-                repositories: [
-                    'EvanSchleret/FormForge',
-                    'EvanSchleret/FormForgeClient',
-                    'EvanSchleret/laravel-typebridge',
-                    'EvanSchleret/lara-mjml',
-                    'EvanSchleret/laravel-user-presence'
-                ]
+                repositories: ecosystemPackages.map(pkg => pkg.repository)
             }
         }
     },

@@ -1,8 +1,17 @@
 export default defineAppConfig({
     ui: {
         colors: {
-            primary: 'green',
-            neutral: 'slate'
+            primary: 'blue',
+            neutral: 'zinc'
+        },
+        prose: {
+            pre: {
+                slots: {
+                    header: 'bg-muted border-default rounded-t-xl font-mono',
+                    base: 'bg-muted border-default rounded-xl py-4',
+                    copy: 'lg:opacity-100'
+                }
+            }
         },
         footer: {
             slots: {
@@ -12,10 +21,10 @@ export default defineAppConfig({
         }
     },
     seo: {
-        siteName: 'FormForge Wiki'
+        siteName: 'FormForge Docs'
     },
     header: {
-        title: 'FormForge Wiki',
+        title: 'FormForge Docs',
         to: '/',
         logo: {
             alt: '',

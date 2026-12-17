@@ -1,155 +1,112 @@
 <script setup lang="ts">
-interface FooterLink {
-    label: string
-    to: string
-    icon?: string
-    target?: string
-}
-
-interface FooterColumn {
-    title: string
-    links: FooterLink[]
-}
-
-interface RepositoryLabelMap {
-    [key: string]: string
-}
-
-const runtimeConfig = useRuntimeConfig()
+const github = useRuntimeConfig().public.github
 const year = new Date().getFullYear()
-
-const githubConfig = runtimeConfig.public.github
-const githubProfile = githubConfig.profile
-const repositorySlugs = githubConfig.repositories
-
-const repositoryLabels: RepositoryLabelMap = {
-    'EvanSchleret/FormForge': 'FormForge Backend',
-    'EvanSchleret/FormForgeClient': 'FormForge Client',
-    'EvanSchleret/laravel-typebridge': 'Laravel Typebridge',
-    'EvanSchleret/lara-mjml': 'Lara MJML',
-    'EvanSchleret/laravel-user-presence': 'Laravel User Presence'
-}
-
-function formatRepositoryLabel(slug: string): string {
-    return repositoryLabels[slug] ?? slug
-}
-
-const moduleLinks = computed<FooterLink[]>(() => {
-    return repositorySlugs.map((slug: string) => ({
-        label: formatRepositoryLabel(slug),
-        icon: 'i-lucide-package',
-        to: `https://github.com/${slug}`,
-        target: '_blank'
-    }))
-})
-
-const columns = computed<FooterColumn[]>(() => [
+const columns = [
     {
-        title: 'Docs',
+        title: 'Documentation',
         links: [
-            { label: 'Getting Started', to: '/docs/getting-started', icon: 'i-lucide-rocket' },
-            { label: 'Concepts', to: '/docs/concepts', icon: 'i-lucide-layers-3' },
-            { label: 'Backend', to: '/docs/backend/overview', icon: 'i-lucide-database' },
-            { label: 'Client', to: '/docs/client/overview', icon: 'i-lucide-monitor' },
-            { label: 'MCP / AI', to: '/docs/mcp-ai', icon: 'i-lucide-bot' },
-            { label: 'Open source', to: '/docs/open-source', icon: 'i-lucide-git-pull-request' }
+            { label: 'Getting started', to: '/docs/getting-started' },
+            { label: 'Laravel backend', to: '/docs/backend/overview' },
+            { label: 'Nuxt client', to: '/docs/client/overview' },
+            { label: 'Integration guides', to: '/docs/how-do-i' },
+            { label: 'MCP and AI', to: '/docs/mcp-ai' }
         ]
     },
     {
-        title: 'Modules',
-        links: moduleLinks.value
+        title: 'Community',
+        links: [
+            { label: 'Project status', to: '/docs/open-source' },
+            { label: 'Releases', to: '/docs/open-source/releases' },
+            { label: 'Roadmap', to: '/docs/open-source/roadmap' },
+            { label: 'Contributing', to: '/docs/open-source/contributing' },
+            { label: 'Get help', to: '/docs/open-source/getting-help' }
+        ]
     },
     {
-        title: 'Resources',
+        title: 'Ecosystem',
         links: [
-            {
-                label: 'Packagist',
-                to: 'https://packagist.org/packages/evanschleret/formforge',
-                icon: 'i-lucide-box',
-                target: '_blank'
-            },
-            {
-                label: 'NPM',
-                to: 'https://www.npmjs.com/package/@evanschleret/formforgeclient',
-                icon: 'i-lucide-box',
-                target: '_blank'
-            },
-            {
-                label: 'GitHub Profile',
-                to: githubProfile,
-                icon: 'i-lucide-github',
-                target: '_blank'
-            }
+            ...ecosystemFilters,
+            { label: 'Packagist', to: 'https://packagist.org/packages/evanschleret/formforge' },
+            { label: 'npm', to: 'https://www.npmjs.com/package/@evanschleret/formforgeclient' }
         ]
     }
-])
+]
+
+const socials = [
+    { label: 'GitHub', icon: 'i-simple-icons-github', to: github.profile },
+    { label: 'LinkedIn', icon: 'i-lucide-linkedin', to: 'https://www.linkedin.com/in/evanschleret' },
+    { label: 'X', icon: 'i-simple-icons-x', to: 'https://twitter.com/EvanSchleret' }
+]
 </script>
 
 <template>
-    <footer class="border-t border-default bg-elevated/30">
-        <UContainer class="py-12 lg:py-16">
-            <div class="grid gap-10 md:grid-cols-3">
-                <div
-                    v-for="column in columns"
-                    :key="column.title"
-                    class="space-y-4"
-                >
-                    <p class="text-sm font-semibold text-toned">
-                        {{ column.title }}
-                    </p>
-
-                    <div class="flex flex-col gap-2">
-                        <UButton
-                            v-for="link in column.links"
-                            :key="`${column.title}-${link.label}`"
-                            color="neutral"
-                            variant="link"
-                            :icon="link.icon"
-                            :to="link.to"
-                            :target="link.target"
-                            class="justify-start px-0"
+    <footer class="border-t border-default bg-muted">
+        <UContainer class="home-shell">
+            <div class="grid gap-y-10 gap-x-5 grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] py-12 lg:py-16">
+                <div class="col-span-2 lg:col-span-1">
+                    <NuxtLink
+                        to="/"
+                        class="inline-flex items-center gap-2 text-xl font-bold tracking-tight text-highlighted"
+                    >
+                        <img
+                            src="/mark.svg"
+                            width="32"
+                            height="32"
+                            alt=""
                         >
-                            {{ link.label }}
-                        </UButton>
+                        FormForge
+                    </NuxtLink>
+                    <p class="text-sm mt-4 text-toned leading-relaxed">
+                        Dynamic forms for Laravel and Nuxt.<br>
+                        Built by <NuxtLink
+                            to="https://evanschleret.ch"
+                            class="font-medium hover:underline text-highlighted"
+                        >Evan Schleret</NuxtLink>.
+                    </p>
+                    <div class="mt-4 flex gap-1 -ms-2">
+                        <UButton
+                            v-for="social in socials"
+                            :key="social.label"
+                            :to="social.to"
+                            :icon="social.icon"
+                            :aria-label="social.label"
+                            color="neutral"
+                            variant="ghost"
+                        />
                     </div>
                 </div>
+                <nav
+                    v-for="column in columns"
+                    :key="column.title"
+                    :aria-label="column.title + ' links'"
+                    class="flex flex-col items-start gap-3 text-sm"
+                >
+                    <h2 class="text-highlighted font-semibold mb-1">
+                        {{ column.title }}
+                    </h2>
+                    <NuxtLink
+                        v-for="link in column.links"
+                        :key="link.to"
+                        :to="link.to"
+                        class="text-toned hover:text-primary inline-flex items-center gap-1"
+                    >
+                        {{ link.label }}
+                        <UIcon
+                            v-if="link.to.startsWith('https:')"
+                            name="i-lucide-arrow-up-right"
+                            class="size-3.5"
+                        />
+                    </NuxtLink>
+                </nav>
+            </div>
+            <div class="border-t border-default flex items-center gap-4 flex-wrap py-5 text-sm text-muted">
+                <span class="me-auto">© {{ year }} Evan Schleret</span>
+                <NuxtLink
+                    to="https://github.com/EvanSchleret/FormForge/blob/main/LICENSE"
+                    class="hover:text-primary"
+                >MIT License</NuxtLink>
+                <UColorModeButton />
             </div>
         </UContainer>
-
-        <div class="mt-10 border-t border-default">
-            <UContainer class="py-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <p class="text-sm text-muted">
-                    © {{ year }} Evan Schleret · FormForge
-                </p>
-
-                <div class="flex items-center gap-1">
-                    <UButton
-                        color="neutral"
-                        variant="ghost"
-                        icon="i-lucide-twitter"
-                        to="https://twitter.com/EvanSchleret"
-                        target="_blank"
-                        aria-label="Twitter profile"
-                    />
-                    <UButton
-                        color="neutral"
-                        variant="ghost"
-                        icon="i-lucide-linkedin"
-                        to="https://www.linkedin.com/in/evanschleret"
-                        target="_blank"
-                        aria-label="LinkedIn profile"
-                    />
-                    <UButton
-                        color="neutral"
-                        variant="ghost"
-                        icon="i-lucide-github"
-                        :to="githubProfile"
-                        target="_blank"
-                        aria-label="GitHub profile"
-                    />
-                    <UColorModeButton />
-                </div>
-            </UContainer>
-        </div>
     </footer>
 </template>

@@ -1,87 +1,57 @@
-import { defineEventHandler } from 'h3'
-import type { H3Event } from 'h3'
-
-interface GithubRepositoryResponse {
-    stargazers_count?: number
-}
-
-interface RepositoryStars {
-    repository: string
+interface PortfolioPackage {
+    fullName: string
     stars: number
+    license: string | null
+    release: { version: string } | null
 }
 
-interface GithubStarsResponse {
-    total: number
-    repositories: RepositoryStars[]
+interface RepositoryInfo {
+    stargazers_count: number
+    license: { spdx_id: string } | null
 }
 
-const fallbackRepositories: string[] = [
-    'EvanSchleret/FormForge',
-    'EvanSchleret/FormForgeClient',
-    'EvanSchleret/laravel-typebridge',
-    'EvanSchleret/lara-mjml',
-    'EvanSchleret/laravel-user-presence'
-]
-
-async function fetchRepositoryStars(repository: string, headers: Record<string, string>): Promise<number> {
-    try {
-        const response = await $fetch<GithubRepositoryResponse>(`https://api.github.com/repos/${repository}`, {
-            headers
-        })
-
-        return typeof response.stargazers_count === 'number' ? response.stargazers_count : 0
-    } catch {
-        return 0
-    }
-}
-
-const cacheTtlMs = 60 * 60 * 1000
-let cachedResponse: GithubStarsResponse | null = null
-let cachedAt = 0
-
-export default defineEventHandler(async (event: H3Event): Promise<GithubStarsResponse> => {
-    const now = Date.now()
-
-    if (cachedResponse !== null && now - cachedAt < cacheTtlMs) {
-        return cachedResponse
-    }
-
+export default defineCachedEventHandler(async (event) => {
     const config = useRuntimeConfig(event)
-    const publicGithub = config.public.github as { repositories?: string[] } | undefined
-    const repositories = Array.isArray(publicGithub?.repositories) && publicGithub.repositories.length > 0
-        ? publicGithub.repositories
-        : fallbackRepositories
-
     const headers: Record<string, string> = {
-        Accept: 'application/vnd.github+json'
+        'Accept': 'application/vnd.github+json',
+        'User-Agent': 'FormForge-Docs'
     }
+    if (config.githubToken) headers.Authorization = `Bearer ${config.githubToken}`
 
-    if (typeof config.githubToken === 'string' && config.githubToken.length > 0) {
-        headers.Authorization = `Bearer ${config.githubToken}`
-    }
+    const portfolio = await $fetch<PortfolioPackage[]>('https://evanschleret.ch/api/oss-packages', {
+        timeout: 2500,
+        retry: 0
+    }).catch(() => [])
 
-    const starsByRepository: RepositoryStars[] = await Promise.all(
-        repositories.map(async (repository): Promise<RepositoryStars> => {
-            const stars = await fetchRepositoryStars(repository, headers)
-
+    const options = { headers, timeout: 3500, retry: 0 }
+    const repositories = await Promise.all(config.public.github.repositories.map(async (repository: string) => {
+        const entry = Array.isArray(portfolio) && portfolio.find(pkg => pkg.fullName === repository)
+        if (entry && typeof entry.stars === 'number') {
             return {
                 repository,
-                stars
+                stars: entry.stars,
+                license: entry.license,
+                version: entry.release?.version ?? null
             }
-        })
-    )
+        }
 
-    const total = starsByRepository.reduce((sum, item) => {
-        return sum + item.stars
-    }, 0)
+        const url = `https://api.github.com/repos/${repository}`
+        const [info, release] = await Promise.all([
+            $fetch<RepositoryInfo>(url, options).catch(() => null),
+            $fetch<{ tag_name: string }>(`${url}/releases/latest`, options).catch(() => null)
+        ])
 
-    const response: GithubStarsResponse = {
-        total,
-        repositories: starsByRepository
-    }
+        return {
+            repository,
+            stars: info?.stargazers_count ?? null,
+            license: info?.license?.spdx_id === 'NOASSERTION' ? null : info?.license?.spdx_id ?? null,
+            version: release?.tag_name ?? null
+        }
+    }))
 
-    cachedResponse = response
-    cachedAt = now
+    const total = repositories.every(pkg => pkg.stars !== null)
+        ? repositories.reduce((sum, pkg) => sum + (pkg.stars ?? 0), 0)
+        : null
 
-    return response
-})
+    return { total, repositories }
+}, { maxAge: 3600, swr: true, getKey: () => 'ecosystem-v1' })

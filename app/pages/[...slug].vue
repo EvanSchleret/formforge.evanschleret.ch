@@ -61,13 +61,31 @@ const links = computed(() => {
 </script>
 
 <template>
-    <UPage v-if="page">
+    <UPage
+        v-if="page"
+        :ui="{ center: 'min-w-0', root: 'article-grid' }"
+    >
         <UPageHeader
             :title="page.title"
             :description="page.description"
             :headline="headline"
+            :ui="{
+                root: 'pt-6 lg:pt-9 pb-7',
+                headline: 'flex-wrap justify-between gap-3 mb-4',
+                title: 'text-4xl xl:text-5xl tracking-[-0.045em] leading-[1.1] wrap-anywhere',
+                description: 'text-base sm:text-lg text-toned leading-relaxed',
+                links: 'shrink-0',
+                wrapper: 'lg:items-start'
+            }"
         >
-            <template #links>
+            <template #headline>
+                <span>{{ headline }}</span>
+                <PageHeaderLinks />
+            </template>
+            <template
+                v-if="page.path === builderPagePath || page.links?.length"
+                #links
+            >
                 <UButton
                     v-if="page.path === builderPagePath"
                     to="/docs/client/components/formforge-builder-demo"
@@ -83,13 +101,14 @@ const links = computed(() => {
                     :key="index"
                     v-bind="link"
                 />
-
-                <PageHeaderLinks />
             </template>
         </UPageHeader>
 
         <UPageBody>
-            <ContentRenderer :value="page" />
+            <ContentRenderer
+                class="reader-prose"
+                :value="page"
+            />
 
             <USeparator v-if="surround?.length" />
 
@@ -101,6 +120,7 @@ const links = computed(() => {
             #right
         >
             <UContentToc
+                :ui="{ root: 'lg:px-0 lg:mx-0', container: 'lg:pt-11', linkText: 'whitespace-normal wrap-anywhere' }"
                 :title="toc?.title"
                 :links="page.body?.toc?.links"
             >
@@ -118,6 +138,7 @@ const links = computed(() => {
                         />
 
                         <UPageLinks
+                            :ui="{ linkLabel: 'whitespace-normal' }"
                             :title="toc.bottom.title"
                             :links="links"
                         />
